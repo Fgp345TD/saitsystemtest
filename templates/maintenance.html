@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервер недоступен</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Roboto', sans-serif;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .icon {
+            font-size: 6rem;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin: 0 0 16px 0;
+            color: #cbd5e1;
+        }
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        .footer {
+            padding: 20px;
+            color: #647481;
+            font-size: 14px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if mode == 'isolate' %}
+        <div class="icon">🌙</div>
+        <h1>Сайт введён в спящий режим</h1>
+        <p>Доступ к сайту сейчас недоступен.</p>
+        <p>Повторите попытку входа после 7 утра.</p>
+        <p>Пора спать.</p>
+        {% elif mode == 'maintenance' %}
+        <div class="icon">⏳</div>
+        <h1>Технический перерыв</h1>
+        <p>На сайте проводятся временные технические работы.</p>
+        <p>Повторите попытку входа позже.</p>
+        {% endif %}
+    </div>
+    <!-- Подвал -->
+    <footer style="
+        flex-shrink: 0;
+        text-align: center;
+        padding: 20px;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 14px;
+    ">
+        © 2026 Сайт системы тестирования. Все права защищены.
+    </footer>
+
+    <div class="notifications" id="notifications"></div>
+
+    <script>
+        function showNotification(text, type = 'info') {
+            const container = document.getElementById('notifications');
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.innerHTML = `<span>${text}</span><button class="close-btn">&times;</button>`;
+            container.appendChild(notif);
+            notif.querySelector('.close-btn').onclick = () => notif.remove();
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transform = 'translateX(100%)';
+                setTimeout(() => notif.remove(), 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

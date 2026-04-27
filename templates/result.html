@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Результаты теста</h1>
+
+<div style="
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+    text-align: center;
+">
+    <h2 style="margin: 0 0 16px 0; color: var(--text);"> {{ score }} из {{ total }} </h2>
+    <p style="color: var(--text-secondary); font-size: 18px; margin: 0;"> {{ (score / total * 100)|round(1) }}% </p>
+</div>
+
+{% if remaining_attempts > 0 %}
+<div style="
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid #f59e0b;
+    padding: 16px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text);
+">
+    <p style="margin: 0; font-size: 16px;">
+        У вас осталось <strong>{{ remaining_attempts }}</strong> {% if remaining_attempts == 1 %}попытка{% elif remaining_attempts in [2,3,4] %}попытки{% else %}попыток{% endif %}
+    </p>
+</div>
+{% else %}
+<div style="
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 4px solid #10b981;
+    padding: 16px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text);
+">
+    <p style="margin: 0; font-size: 16px;">
+        Это была последняя попытка. Ниже показаны правильные ответы.
+    </p>
+</div>
+
+<h2 style="margin-top: 32px;">Детализация ответов</h2>
+<div style="margin-top: 20px;">
+    {% for q in question_details %}
+    <div style="
+        background: var(--surface);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 12px;
+        border-left: 4px solid {% if q.is_correct %}#10b981{% else %}#ef4444{% endif %};
+    ">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="flex: 1;">
+                <p style="margin: 0 0 8px 0; color: var(--text);"><strong>{{ q.question }}</strong></p>
+                <p style="margin: 0; color: var(--text-secondary); font-style: italic;">
+                    Ваш ответ: {{ q.user_answer }}
+                </p>
+                {% if not q.is_correct %}
+                <p style="margin: 8px 0 0 0; color: #10b981; font-weight: 500;">
+                    Правильный ответ:
+                    {% if q.correct_answers %}
+                        {{ q.correct_answers|join(', ') }}
+                    {% else %}
+                        <span style="color: var(--text-secondary);">—</span>
+                    {% endif %}
+                </p>
+                {% endif %}
+            </div>
+            <div style="font-size: 24px; margin-left: 16px;">
+                {% if q.is_correct %}
+                <span style="color: #10b981;">✓</span>
+                {% else %}
+                <span style="color: #ef4444;">✗</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
